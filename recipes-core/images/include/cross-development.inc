@@ -7,5 +7,4 @@ TOOLCHAIN_HOST_TASK:append = " nativesdk-pogo nativesdk-jive \
         nativesdk-python3-pyads nativesdk-python3-zipapp \
         nativesdk-python3-scipy nativesdk-libpq-dev \
         nativesdk-fmt-dev nativesdk-libpqxx-dev nativesdk-libmysqlclient-dev \
-        nativesdk-spdlog-dev"
-
+        nativesdk-spdlog-dev nativesdk-fftw-dev"
