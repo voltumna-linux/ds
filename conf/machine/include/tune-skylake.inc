@@ -22,16 +22,14 @@ TUNE_PKGARCH:tune-skylake-64 = "skylake-64"
 PACKAGE_EXTRA_ARCHS:tune-skylake-64 = "${PACKAGE_EXTRA_ARCHS:tune-corei7-64} skylake-64"
 QEMU_EXTRAOPTIONS_skylake-64 = " -cpu Skylake-Client"
 
-# If qemu-usermode is enabled, we have to disable avx2 ISA extensions, but we can keep mtune as skylake vs generic
-SKYLAKE_TUNE .= "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' -mtune=skylake ${QEMU_UNAVAILABLE_ISA}', '-mtune=generic -mavx2', d)}"
+# If qemu-usermode is enabled, we have to disable avx2 ISA extensions, but we can keep mtune as skylake
+SKYLAKE_TUNE .= "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' -mtune=skylake ${QEMU_UNAVAILABLE_ISA}', '', d)}"
 
 QEMU_UNAVAILABLE_ISA = " \
 -mno-avx \
 -mno-avx2 \
 -mno-avx512f \
--mno-avx512er \
 -mno-avx512cd \
--mno-avx512pf \
 -mno-avx512dq \
 -mno-avx512bw \
 -mno-avx512vl \
@@ -40,4 +38,8 @@ QEMU_UNAVAILABLE_ISA = " \
 -mno-avx512vbmi2 \
 -mno-avx512vnni \
 -mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avxvnni \
 "

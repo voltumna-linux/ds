@@ -24,7 +24,7 @@ TUNE_PKGARCH:tune-cascadelake-64 = "cascadelake-64"
 PACKAGE_EXTRA_ARCHS:tune-cascadelake-64 = "${PACKAGE_EXTRA_ARCHS:tune-skylake-64} cascadelake-64"
 QEMU_EXTRAOPTIONS_cascadelake-64 = " -cpu Cascadelake-Server"
 
-CASCADELAKE_TUNE .= "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' ${QEMU_UNAVAILABLE_ISA}', '-mtune=generic -mavx2', d)}"
+CASCADELAKE_TUNE .= "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' ${QEMU_UNAVAILABLE_ISA}', '', d)}"
 
 QEMU_UNAVAILABLE_ISA = " \
 -mno-avx \
@@ -39,4 +39,8 @@ QEMU_UNAVAILABLE_ISA = " \
 -mno-avx512vbmi2 \
 -mno-avx512vnni \
 -mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avxvnni \
 "

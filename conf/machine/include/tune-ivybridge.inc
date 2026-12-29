@@ -23,7 +23,10 @@ TUNE_PKGARCH:tune-ivybridge-64 = "ivybridge-64"
 PACKAGE_EXTRA_ARCHS:tune-ivybridge-64 = "${PACKAGE_EXTRA_ARCHS:tune-corei7-64} ivybridge-64"
 QEMU_EXTRAOPTIONS_ivybridge-64 = " -cpu IvyBridge-v2"
 
-IVYBRIDGE_TUNE .= "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' ${QEMU_UNAVAILABLE_ISA}', '-mtune=generic -mavx2', d)}"
+# With qemu-usermode we must mask the ISA beyond the qemu CPU model; without it
+# (recipes that opt out because they never execute target code) keep the plain
+# -march: a -mavx2 fallback would emit AVX2 on this AVX-only core.
+IVYBRIDGE_TUNE .= "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' ${QEMU_UNAVAILABLE_ISA}', '', d)}"
 
 QEMU_UNAVAILABLE_ISA = " \
 -mno-avx \
@@ -38,4 +41,8 @@ QEMU_UNAVAILABLE_ISA = " \
 -mno-avx512vbmi2 \
 -mno-avx512vnni \
 -mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avxvnni \
 "
