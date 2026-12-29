@@ -25,7 +25,24 @@ TUNE_PKGARCH:tune-skylake-64 = "skylake-64"
 PACKAGE_EXTRA_ARCHS:tune-skylake-64 = "${PACKAGE_EXTRA_ARCHS:tune-corei7-64} skylake-64"
 QEMU_EXTRAOPTIONS_skylake-64 = " -cpu Skylake-Client"
 
-OPENBLAS_TARGET = "SKYLAKEX"
+# -march=skylake only promises AVX2: pair it with the AVX2 OpenBLAS kernels
+# (HASWELL) so no AVX-512 instruction can SIGILL on a pass-through CPU without it.
+OPENBLAS_TARGET = "HASWELL"
 
 ADDITIONAL_CCARGS = "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', '${QEMU_UNAVAILABLE_ISA}', '', d)}"
-QEMU_UNAVAILABLE_ISA = "-mno-avx512f"
+QEMU_UNAVAILABLE_ISA = " \
+-mno-avx512f \
+-mno-avx512cd \
+-mno-avx512dq \
+-mno-avx512bw \
+-mno-avx512vl \
+-mno-avx512ifma \
+-mno-avx512vbmi \
+-mno-avx512vbmi2 \
+-mno-avx512vnni \
+-mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avx512fp16 \
+"
